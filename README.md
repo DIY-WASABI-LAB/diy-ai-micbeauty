@@ -1,0 +1,3 @@
+# diy-ai-micbeauty
+
+Initializing repository...
