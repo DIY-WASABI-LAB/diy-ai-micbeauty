@@ -1,0 +1,46 @@
+麦克风美声 v4.0 · 第三方组件与许可说明
+更新日期：2026-12-28　开发者：芥末（个人开发者）
+官网：https://jiemoai.work　QQ：1057787214　邮箱：1057787214@qq.com
+
+★ 本发布包包含 / 不包含（先看这里）
+包含：自研框架（麦克风美声.exe、音色引擎自研脚本、音色提取脚本/启动器、出厂配置、文档）；可随包分发的 UVR 人声净化模型（Kim_Vocal_2 / UVR-MDX-NET-Voc_FT / UVR-MDX-NET-Inst_HQ_4，附 NOTICE/README/manifest/SHA256SUMS）；CAM++ 声纹模型（Apache-2.0，附 NOTICE 与 LICENSE）；精简运行环境（Python 3.11、numpy/onnxruntime-gpu/soxr/soundfile/sounddevice/imageio-ffmpeg/FFmpeg、onnxruntime-gpu 所需的 CUDA 12/cuDNN 9 运行库）。
+不包含：MeanVC2 模型权重与代码（音色引擎\meanvc2_onnx 及其 pipeline.py、stream.py 均不随包；未获再分发授权）；VB-Cable 虚拟声卡驱动；目标音色示例、测试配置/录音/校准/日志等用户数据。
+
+一、软件本身
+麦克风美声（界面、业务代码、文档、音色提取器、提取/净化流程）版权归作者所有。
+本软件为商业发行版；购买、商业授权、分发、广告合作请联系作者；未经授权不得转售、反编译、批量分发或去除版权/授权标识。
+上述限制不适用于第三方组件按其自身许可授予您的权利（尤其 FFmpeg 的 GPLv3 权利）。
+本说明不构成对任何第三方模型/组件的再授权；第三方组件版权与许可归各自权利人所有。
+
+二、实时变声模型（不随本包分发）
+1. MeanVC2（ASLP-lab）：上游公开信息标注 Apache-2.0；其内部 WavLM 等组件另有 MIT / CC-BY-SA-3.0 等许可，以上游仓库的 README、NOTICE、LICENSE.MIT-WavLM、LICENSE.CC-BY-SA-3.0 为准。
+   本包未获再分发授权，不包含 MeanVC2 模型权重与代码；仅在说明中作兼容/依赖指代。用户如需使用请自行从合法来源获取，并遵守上游全部许可。
+2. MeanVC2 ONNX int8 转换版（moonbox-dev/MeanVC2-ONNX）：遵循其 NOTICE（base model、WavLM MIT、ECAPA/UniSpeech CC-BY-SA-3.0 等）。同样不随本包分发。
+3. ONNX Runtime（MIT License）：作为运行依赖随精简环境分发，许可随 音色引擎\py\Lib\site-packages\onnxruntime_gpu-1.22.0.dist-info 保留。
+
+三、音色提取/净化模型（随本包分发，模型文件未修改）
+1. UVR MDX-Net ONNX（镜像 aaatmy/uvr-mdx-net-onnx；原模型来自 Ultimate Vocal Remover / TRvlvr/model_repo）：
+   - Kim_Vocal_2.onnx：KimberleyJensen 训练；作者于 2026-10-02 公开声明可任意使用（含商业用途）；UVR 仅收录分发。许可依据见 NOTICE.md。
+   - UVR-MDX-NET-Voc_FT.onnx、UVR-MDX-NET-Inst_HQ_4.onnx：UVR 核心开发者 Anjok07 / aufr33 训练；按 UVR README 为 MIT（须署名 UVR 及开发者，详见 NOTICE.md）。
+   - 许可/来源/校验：模型装载器\引擎\vc\models\uvr\NOTICE.md、README.md、manifest.json、SHA256SUMS、download_checks.json。
+2. CAM++ 声纹模型（3D-Speaker / ModelScope，campplus_sv_zh-cn_16k.onnx）：Apache License 2.0；随包附 引擎\speaker\NOTICE.txt 与 LICENSE-APACHE-2.0.txt；模型未修改，版权归原作者所有；用途为音色提取器拆说话人。
+3. Vocos / FastU2++ / WavLM / ECAPA 等 MeanVC2 内部组件：不随本包分发，随用户自备的 MeanVC2 及其原模型许可。
+
+四、精简运行环境与第三方工具
+随包路径：音色引擎\py（Python 3.11 便携运行时 + 依赖 + CUDA/cuDNN 运行库 + FFmpeg）。
+- Python 3.11（PSF License，随附 音色引擎\py\LICENSE.txt）。
+- NumPy（BSD-3-Clause）、SoundFile/libsndfile（BSD-3-Clause / LGPL）、soxr（LGPL-2.1+）、sounddevice/PortAudio（MIT）、cffi、pycparser、coloredlogs、flatbuffers、packaging、typing_extensions 等：许可与元数据随各包的 .dist-info 保留在 site-packages 内（精简环境未包含 scipy/PyYAML，源代码亦未使用）。
+- onnxruntime-gpu 1.22.0（MIT）及 onnxruntime 元数据随包保留。
+- PyTorch 2.8.0+cu128（BSD-3-Clause 等）：本包仅保留其 torch\lib 下 onnxruntime-gpu 所需的 CUDA 12/cuDNN 9 运行库（cublas/cublasLt/cudart/cudnn/cufft 等 DLL，来自 torch wheel，未修改）；PyTorch 的 LICENSE 与 NOTICE 随包放在 音色引擎\py\Lib\site-packages\torch-2.8.0+cu128.dist-info\。CUDA/cuDNN 组件版权归 NVIDIA Corporation 所有，按 NVIDIA CUDA/cuDNN 许可随应用分发，使用须遵守 NVIDIA 条款。
+- ImageIO-FFmpeg 0.8.2（BSD-2-Clause，许可见其 .dist-info\licenses\LICENSE）内含 FFmpeg 可执行文件：音色引擎\py\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v9.0.2.exe（ffmpeg 9.0.2-essentials_build-www.gyan.dev；gyan.dev 标明为 GPLv3 静态构建，启用 --enable-gpl --enable-version3）。
+  ⚠ FFmpeg 以 GPLv3 随包分发：本包已在 第三方许可\ 附 GPL-3.0.txt、FFmpeg-COPYING.GPLv3、FFmpeg_说明.txt（含构建信息、源码获取说明与发行方须落实的 GPLv3 义务）。对外发行时必须保留这些许可文本与源码获取方式；正式商用前请法务确认。若不便承担 GPLv3 义务，可改为合规构建/授权，或移除该 ffmpeg 二进制并改由用户自备合法 FFmpeg（需同步测试音色提取器的解码路径）。
+- VB-Audio Virtual Cable：第三方虚拟声卡驱动，不随本软件分发（本包不含 虚拟声卡 目录及驱动），需用户自行安装并遵守 VB-Audio 的许可与条款。
+- 广告位内容由 官网 https://jiemoai.work 控制台下发或第三方提供；广告主/内容与作者无关。
+
+五、合规提示
+本软件仅用于合法、已获授权的音色转换。参考音频须为本人声音或已取得明确可证明授权的目标声音；严禁冒充、诈骗、虚假信息、骚扰、色情/未成年人违法内容、绕过身份验证/平台风控、侵犯声音权/人格权/隐私权/著作权等。详细条款见软件启动时的《使用须知与免责声明》及官网最新版本。
+
+六、联系方式
+开发者：芥末（个人开发者）
+QQ：1057787214　邮箱：1057787214@qq.com　哔哩哔哩：454168353
+官网：https://jiemoai.work
